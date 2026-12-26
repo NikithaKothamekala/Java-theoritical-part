@@ -1,0 +1,200 @@
+# Java Relational Operators
+
+## 1. Introduction
+
+Relational operators are used to compare two values.
+
+They check the relationship between two values and return a Boolean result:
+
+- `true`
+- `false`
+
+## 2. Types of Relational Operators
+
+| Operator | Name | Example | Result |
+|---|---|---|---|
+| `==` | Equal to | `5 == 5` | true |
+| `!=` | Not equal to | `5 != 3` | true |
+| `>` | Greater than | `8 > 4` | true |
+| `<` | Less than | `2 < 6` | true |
+| `>=` | Greater than or equal to | `5 >= 5` | true |
+| `<=` | Less than or equal to | `3 <= 2` | false |
+
+## 3. Explanation with Examples
+
+### Equal to (`==`)
+
+Checks whether two values are equal.
+
+```java
+int a = 10;
+int b = 10;
+System.out.println(a == b);
+```
+
+Output:
+```text
+true
+```
+
+### Not equal to (`!=`)
+
+Checks whether two values are different.
+
+```java
+int a = 10;
+int b = 20;
+System.out.println(a != b);
+```
+
+Output:
+```text
+true
+```
+
+### Greater than (`>`)
+
+Checks whether the left value is greater than the right value.
+
+```java
+System.out.println(20 > 10);
+```
+
+Output:
+```text
+true
+```
+
+### Less than (`<`)
+
+Checks whether the left value is smaller than the right value.
+
+```java
+System.out.println(10 < 20);
+```
+
+Output:
+```text
+true
+```
+
+### Greater than or equal to (`>=`)
+
+Checks whether the left value is greater than or equal to the right value.
+
+```java
+System.out.println(18 >= 18);
+```
+
+Output:
+```text
+true
+```
+
+### Less than or equal to (`<=`)
+
+Checks whether the left value is smaller than or equal to the right value.
+
+```java
+System.out.println(15 <= 10);
+```
+
+Output:
+```text
+false
+```
+
+## 4. Important Difference: `=` vs `==`
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `=` | Assignment | `a = 10;` |
+| `==` | Comparison | `a == 10` |
+
+Remember:
+- `=` assigns a value.
+- `==` compares two values.
+
+## 5. Coding Applications
+
+### Problem 1: Find the Greater Number
+
+**Problem:** Return the greater of two different numbers.
+
+```java
+public int findGreater(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+```
+
+Example: `a = 10`, `b = 20`
+
+Output: `20`
+
+---
+
+### Problem 2: Check Voting Eligibility
+
+**Problem:** Return true if age is 18 or above.
+
+```java
+public boolean canVote(int age) {
+    return age >= 18;
+}
+```
+
+Example: `age = 21`
+
+Output: `true`
+
+---
+
+### Problem 3: Check Number Within Range
+
+**Problem:** Return true if the number is between 10 and 50, including both boundaries.
+
+```java
+public boolean isInRange(int n) {
+    return n >= 10 && n <= 50;
+}
+```
+
+Examples:
+
+| Input | Output |
+|---|---|
+| 25 | true |
+| 10 | true |
+| 50 | true |
+| 8 | false |
+| 60 | false |
+
+## 6. Common Mistakes
+
+1. Using `=` instead of `==` for comparison.
+2. Confusing `>` with `<`.
+3. Forgetting that `>=` and `<=` include equality.
+4. Forgetting that relational expressions return Boolean values.
+
+## 7. Important Interview Points
+
+- Relational operators always produce a Boolean result.
+- `==` checks equality.
+- `!=` checks inequality.
+- `>=` and `<=` include the boundary values.
+- Relational operators are commonly used with `if`, `else` and logical operators.
+
+## 8. Quick Revision
+
+| Operator | Meaning |
+|---|---|
+| `==` | Equal |
+| `!=` | Not equal |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal |
+| `<=` | Less than or equal |
