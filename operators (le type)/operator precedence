@@ -1,0 +1,422 @@
+# Java Operator Precedence
+
+## 1. Introduction
+
+Operator precedence tells Java **which operator should be evaluated first** when an expression contains multiple operators.
+
+Think of it like BODMAS in mathematics.
+
+Example:
+
+```java
+int result = 10 + 5 * 2;
+System.out.println(result);
+```
+
+**Output:**
+```text
+20
+```
+
+Why?
+
+Multiplication has higher precedence than addition.
+
+Step-by-step:
+
+1. `5 * 2 = 10`
+2. `10 + 10 = 20`
+
+So the answer is `20`, not `30`.
+
+---
+
+## 2. Important Operator Precedence Table
+
+From highest to lowest:
+
+| Priority | Operators | Meaning |
+|---|---|---|
+| 1 | `()` | Parentheses |
+| 2 | `++`, `--`, `!` | Unary operators |
+| 3 | `*`, `/`, `%` | Multiplication, division, modulus |
+| 4 | `+`, `-` | Addition, subtraction |
+| 5 | `<`, `<=`, `>`, `>=` | Relational operators |
+| 6 | `==`, `!=` | Equality operators |
+| 7 | `&&` | Logical AND |
+| 8 | `||` | Logical OR |
+| 9 | `=`, `+=`, `-=`, `*=`, `/=`, `%=` | Assignment operators |
+
+**Remember:** Operators with higher priority are evaluated before operators with lower priority.
+
+---
+
+## 3. Parentheses `()`
+
+Parentheses have the highest priority in ordinary expressions.
+
+Example:
+
+```java
+int result = (10 + 5) * 2;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+30
+```
+
+Explanation:
+
+1. `10 + 5 = 15`
+2. `15 * 2 = 30`
+
+Compare:
+
+```java
+10 + 5 * 2
+```
+
+Result: `20`
+
+```java
+(10 + 5) * 2
+```
+
+Result: `30`
+
+Parentheses change the evaluation order.
+
+---
+
+## 4. Multiplication, Division and Modulus
+
+These operators have the same precedence.
+
+When they appear together, Java evaluates them from left to right.
+
+Example:
+
+```java
+int result = 20 / 5 * 2;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+8
+```
+
+Explanation:
+
+1. `20 / 5 = 4`
+2. `4 * 2 = 8`
+
+---
+
+## 5. Addition and Subtraction
+
+Addition and subtraction also have the same precedence.
+
+They are evaluated from left to right.
+
+Example:
+
+```java
+int result = 20 - 5 + 3;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+18
+```
+
+Explanation:
+
+1. `20 - 5 = 15`
+2. `15 + 3 = 18`
+
+---
+
+## 6. Relational and Equality Operators
+
+Relational operators compare values.
+
+```java
+int a = 10;
+int b = 20;
+
+System.out.println(a + 5 < b);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+1. `a + 5` becomes `15`.
+2. `15 < 20` becomes `true`.
+
+Equality operators such as `==` and `!=` compare values after arithmetic and relational operations have been evaluated.
+
+---
+
+## 7. Logical AND and OR Precedence
+
+Remember:
+
+`&&` has higher precedence than `||`.
+
+Example:
+
+```java
+boolean result = true || false && false;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+1. `false && false` → false
+2. `true || false` → true
+
+Use parentheses to make your intention clear:
+
+```java
+boolean result = (true || false) && false;
+```
+
+Output:
+```text
+false
+```
+
+---
+
+# 8. Coding Problems
+
+## Problem 1: Evaluate an Arithmetic Expression
+
+**Problem:** Find the output of the following expression.
+
+```java
+int a = 4;
+int b = 3;
+
+int result = a * b + 5;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+17
+```
+
+**Explanation:**
+
+1. `4 * 3 = 12`
+2. `12 + 5 = 17`
+
+Multiplication happens before addition.
+
+---
+
+## Problem 2: Evaluate an Expression with Multiplication
+
+**Problem:** Find the output.
+
+```java
+int a = 5;
+int b = 4;
+
+int result = a + b * 2;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+13
+```
+
+**Explanation:**
+
+1. `4 * 2 = 8`
+2. `5 + 8 = 13`
+
+---
+
+## Problem 3: Evaluate an Expression with Parentheses
+
+**Problem:** Find the output.
+
+```java
+int a = 4;
+int b = 6;
+
+int result = (a + b) * 2 - 3;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+17
+```
+
+**Explanation:**
+
+1. `4 + 6 = 10`
+2. `10 * 2 = 20`
+3. `20 - 3 = 17`
+
+---
+
+## Problem 4: Evaluate a Mixed Logical Expression
+
+**Problem:** Find the output when `a = 6` and `b = 5`.
+
+```java
+int a = 6;
+int b = 5;
+
+boolean result = (a + b * 2 >= 15) && (a % 2 == 0);
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+**Explanation:**
+
+First condition:
+
+1. `b * 2 = 10`
+2. `a + 10 = 16`
+3. `16 >= 15` → true
+
+Second condition:
+
+1. `6 % 2 = 0`
+2. `0 == 0` → true
+
+Final result:
+
+`true && true` → true.
+
+---
+
+## Problem 5: Check Even Number and Minimum Value
+
+**Problem:** Return `true` if a number is even and greater than or equal to 10.
+
+**Java Solution:**
+
+```java
+public boolean isValid(int n) {
+    return n % 2 == 0 && n >= 10;
+}
+```
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| 12 | true |
+| 10 | true |
+| 8 | false |
+| 11 | false |
+
+**Explanation:**
+
+Both conditions must be true:
+
+- Number must be even.
+- Number must be at least 10.
+
+---
+
+# 9. Common Mistakes
+
+### Mistake 1: Thinking addition happens before multiplication
+
+Incorrect thinking:
+
+`10 + 5 * 2 = 30`
+
+Correct:
+
+`10 + (5 * 2) = 20`
+
+### Mistake 2: Forgetting parentheses
+
+Compare:
+
+```java
+int a = 10 + 5 * 2;
+```
+
+Output: `20`
+
+```java
+int b = (10 + 5) * 2;
+```
+
+Output: `30`
+
+### Mistake 3: Assuming all operators have different priorities
+
+Some operators share the same precedence.
+
+For example:
+
+- `*`, `/`, `%` have equal precedence.
+- `+`, `-` have equal precedence.
+
+When these operators share precedence, Java generally evaluates them from left to right.
+
+---
+
+# 10. Interview Points
+
+1. Operator precedence determines evaluation order.
+2. Parentheses can change the normal evaluation order.
+3. Multiplication, division and modulus have equal precedence.
+4. Addition and subtraction have equal precedence.
+5. `&&` has higher precedence than `||`.
+6. Assignment operators have lower precedence than arithmetic and logical operators.
+7. When operators share precedence, associativity determines the evaluation direction.
+
+---
+
+# 11. Quick Revision
+
+Remember this simplified order:
+
+1. Parentheses `()`
+2. Unary operators `!`, `++`, `--`
+3. Multiplication, division, modulus `*`, `/`, `%`
+4. Addition, subtraction `+`, `-`
+5. Relational operators `<`, `>`, `<=`, `>=`
+6. Equality operators `==`, `!=`
+7. AND `&&`
+8. OR `||`
+9. Assignment `=`, `+=`, `-=`
+
+**Memory Trick:** Use parentheses whenever an expression feels confusing. They make your logic easier to read and reduce mistakes.
