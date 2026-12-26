@@ -1,0 +1,360 @@
+# Java Assignment Operators
+
+## 1. Introduction
+
+Assignment operators are used to **assign values to variables** or update their existing values.
+
+The basic assignment operator is:
+
+```java
+=
+```
+
+Example:
+
+```java
+int a = 10;
+```
+
+Here, `10` is assigned to variable `a`.
+
+Java also provides compound assignment operators such as `+=`, `-=`, `*=`, `/=`, and `%=`.
+
+---
+
+## 2. Types of Assignment Operators
+
+| Operator | Example | Same as |
+|---|---|---|
+| `=` | `a = 10` | Assign 10 to a |
+| `+=` | `a += 5` | `a = a + 5` |
+| `-=` | `a -= 5` | `a = a - 5` |
+| `*=` | `a *= 5` | `a = a * 5` |
+| `/=` | `a /= 5` | `a = a / 5` |
+| `%=` | `a %= 5` | `a = a % 5` |
+
+---
+
+## 3. Basic Assignment (`=`)
+
+Assigns a value to a variable.
+
+```java
+int a = 20;
+System.out.println(a);
+```
+
+**Output:**
+```text
+20
+```
+
+---
+
+## 4. Addition Assignment (`+=`)
+
+Adds a value to the existing variable value.
+
+```java
+int a = 10;
+
+a += 5;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+15
+```
+
+Explanation:
+
+`a += 5` means `a = a + 5`.
+
+So, 10 + 5 = 15.
+
+---
+
+## 5. Subtraction Assignment (`-=`)
+
+Subtracts a value from the existing variable value.
+
+```java
+int a = 20;
+
+a -= 5;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+15
+```
+
+Explanation:
+
+`a -= 5` means `a = a - 5`.
+
+---
+
+## 6. Multiplication Assignment (`*=`)
+
+Multiplies the existing variable value by another value.
+
+```java
+int a = 5;
+
+a *= 3;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+15
+```
+
+Explanation:
+
+`a *= 3` means `a = a * 3`.
+
+---
+
+## 7. Division Assignment (`/=`)
+
+Divides the existing variable value by another value.
+
+```java
+int a = 20;
+
+a /= 4;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+5
+```
+
+Explanation:
+
+`a /= 4` means `a = a / 4`.
+
+**Important:** If both operands are integers, Java performs integer division.
+
+Example:
+
+```java
+int a = 17;
+a /= 5;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+3
+```
+
+The decimal part is removed.
+
+---
+
+## 8. Modulus Assignment (`%=`)
+
+Stores the remainder after division.
+
+```java
+int a = 17;
+
+a %= 5;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+2
+```
+
+Explanation:
+
+`a %= 5` means `a = a % 5`.
+
+17 divided by 5 gives a remainder of 2.
+
+---
+
+# 9. Coding Problems
+
+## Problem 1: Perform Addition and Subtraction Assignment
+
+**Problem:** Start with `a = 20`. Add 10 and then subtract 5. Print the final value.
+
+**Java Solution:**
+
+```java
+int a = 20;
+
+a += 10;
+a -= 5;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+25
+```
+
+**Dry Run:**
+
+| Operation | Value of a |
+|---|---:|
+| Initial value | 20 |
+| `a += 10` | 30 |
+| `a -= 5` | 25 |
+
+---
+
+## Problem 2: Perform Multiplication and Addition Assignment
+
+**Problem:** Start with `a = 5`. Multiply it by 3 and then add 2.
+
+**Java Solution:**
+
+```java
+int a = 5;
+
+a *= 3;
+a += 2;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+17
+```
+
+**Dry Run:**
+
+| Operation | Value of a |
+|---|---:|
+| Initial value | 5 |
+| `a *= 3` | 15 |
+| `a += 2` | 17 |
+
+---
+
+## Problem 3: Perform Division and Modulus Assignment
+
+**Problem:** Start with `a = 17`. Divide it by 5 and then find the remainder after dividing the updated value by 2.
+
+**Java Solution:**
+
+```java
+int a = 17;
+
+a /= 5;
+a %= 2;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+1
+```
+
+**Dry Run:**
+
+| Operation | Value of a |
+|---|---:|
+| Initial value | 17 |
+| `a /= 5` | 3 |
+| `a %= 2` | 1 |
+
+**Explanation:**
+
+- `17 / 5` gives 3 because integer division removes the decimal part.
+- `3 % 2` gives remainder 1.
+
+---
+
+# 10. Common Mistakes
+
+### Mistake 1: Confusing `=` and `==`
+
+| Operator | Purpose |
+|---|---|
+| `=` | Assigns a value |
+| `==` | Compares two values |
+
+Example:
+
+```java
+int a = 10;       // Assignment
+System.out.println(a == 10);  // Comparison
+```
+
+Output:
+```text
+true
+```
+
+### Mistake 2: Forgetting that the value changes
+
+```java
+int a = 10;
+
+a += 5;
+a += 5;
+
+System.out.println(a);
+```
+
+Output:
+```text
+20
+```
+
+Each operation updates the same variable.
+
+### Mistake 3: Forgetting integer division
+
+```java
+int a = 17;
+a /= 5;
+```
+
+The result is `3`, not `3.4`.
+
+---
+
+# 11. Interview Points
+
+1. `=` is the basic assignment operator.
+2. Compound assignment operators update the existing variable.
+3. `a += 5` is equivalent to `a = a + 5`.
+4. Integer division removes the decimal part.
+5. `%=` stores the remainder.
+6. Assignment expressions can be used to update counters and totals.
+
+---
+
+# 12. Quick Revision
+
+| Operator | Remember |
+|---|---|
+| `=` | Give a value |
+| `+=` | Add and update |
+| `-=` | Subtract and update |
+| `*=` | Multiply and update |
+| `/=` | Divide and update |
+| `%=` | Find remainder and update |
+
+**Memory Trick:** Assignment operators update the old value and store the new value in the same variable.
