@@ -1,0 +1,420 @@
+# Java Logical Operators
+
+## 1. Introduction
+
+Logical operators are used to **combine two or more conditions** or **reverse a condition**.
+
+They always return a boolean result:
+
+- `true`
+- `false`
+
+Java has three main logical operators:
+
+| Operator | Name | Meaning |
+|---|---|---|
+| `&&` | Logical AND | Both conditions must be true |
+| `||` | Logical OR | At least one condition must be true |
+| `!` | Logical NOT | Reverses the result |
+
+---
+
+## 2. Logical AND (`&&`)
+
+The AND operator returns `true` only when **both conditions are true**.
+
+### Truth Table
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| true | true | true |
+| true | false | false |
+| false | true | false |
+| false | false | false |
+
+### Example
+
+```java
+int age = 20;
+
+System.out.println(age >= 18 && age <= 25);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+- `age >= 18` → true
+- `age <= 25` → true
+- `true && true` → true
+
+### Real-life example
+
+A person can enter a college exam only if:
+
+- They have an admit card.
+- They have a valid ID card.
+
+Both conditions must be satisfied.
+
+---
+
+## 3. Logical OR (`||`)
+
+The OR operator returns `true` when **at least one condition is true**.
+
+### Truth Table
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| true | true | true |
+| true | false | true |
+| false | true | true |
+| false | false | false |
+
+### Example
+
+```java
+int marks = 70;
+
+System.out.println(marks >= 90 || marks >= 50);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+- `marks >= 90` → false
+- `marks >= 50` → true
+- `false || true` → true
+
+### Real-life example
+
+You can enter using either:
+
+- A student ID card, OR
+- An approved entry pass.
+
+Only one condition needs to be true.
+
+---
+
+## 4. Logical NOT (`!`)
+
+The NOT operator reverses a boolean result.
+
+### Truth Table
+
+| Condition | Result after NOT |
+|---|---|
+| true | false |
+| false | true |
+
+### Example
+
+```java
+int age = 16;
+
+System.out.println(!(age >= 18));
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+- `age >= 18` → false
+- `!false` → true
+
+Remember: `!` means NOT.
+
+---
+
+## 5. Difference Between AND, OR and NOT
+
+| Operator | Remember it as |
+|---|---|
+| `&&` | All conditions must be true |
+| `||` | Any one condition can be true |
+| `!` | Opposite of the condition |
+
+**Memory trick:**
+
+- AND = Everyone must agree.
+- OR = Anyone can agree.
+- NOT = Reverse the answer.
+
+---
+
+# 6. Coding Problems
+
+## Problem 1: Check Whether a Number Is Divisible by Both 3 and 5
+
+**Problem:** Write a method that returns `true` if a number is divisible by both 3 and 5. Otherwise, return `false`.
+
+**Java Solution:**
+
+```java
+public boolean isDivisible(int n) {
+    return n % 3 == 0 && n % 5 == 0;
+}
+```
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| 15 | true |
+| 30 | true |
+| 9 | false |
+| 10 | false |
+
+**Explanation:**
+
+Both conditions must be true, so we use `&&`.
+
+---
+
+## Problem 2: Check Whether a Number Is Divisible by 7 OR 11
+
+**Problem:** Return `true` if a number is divisible by 7 or 11.
+
+**Java Solution:**
+
+```java
+public boolean isDivisible(int n) {
+    return n % 7 == 0 || n % 11 == 0;
+}
+```
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| 14 | true |
+| 22 | true |
+| 77 | true |
+| 15 | false |
+
+**Explanation:**
+
+Only one condition needs to be true, so we use `||`.
+
+---
+
+## Problem 3: Check Whether a Number Is Positive and Divisible by Both 2 and 3
+
+**Problem:** Return `true` if the number is positive and divisible by both 2 and 3.
+
+**Java Solution:**
+
+```java
+public boolean isValid(int n) {
+    return n > 0 && n % 2 == 0 && n % 3 == 0;
+}
+```
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| 12 | true |
+| 18 | true |
+| -12 | false |
+| 10 | false |
+
+**Explanation:**
+
+Three conditions must be true:
+
+1. Number must be positive.
+2. Number must be divisible by 2.
+3. Number must be divisible by 3.
+
+---
+
+## Problem 4: Validate Age
+
+**Problem:** Return `true` if a person's age is between 18 and 60 (inclusive), but age 25 is not allowed.
+
+**Java Solution:**
+
+```java
+public boolean isValidAge(int age) {
+    return age >= 18 && age <= 60 && age != 25;
+}
+```
+
+**Example:**
+
+| Age | Output |
+|---|---|
+| 18 | true |
+| 30 | true |
+| 25 | false |
+| 60 | true |
+| 65 | false |
+
+**Explanation:**
+
+- `age >= 18` checks the minimum age.
+- `age <= 60` checks the maximum age.
+- `age != 25` excludes age 25.
+
+All three conditions must be true.
+
+---
+
+## Problem 5: Check Discount Eligibility
+
+**Problem:** A customer is eligible for a discount if electricity units are between 100 and 300, including both limits.
+
+**Java Solution:**
+
+```java
+public boolean isEligibleForDiscount(int units) {
+    return units >= 100 && units <= 300;
+}
+```
+
+**Example:**
+
+| Units | Output |
+|---|---|
+| 100 | true |
+| 200 | true |
+| 300 | true |
+| 99 | false |
+| 301 | false |
+
+**Explanation:**
+
+We use `&&` because both range conditions must be satisfied.
+
+---
+
+## Problem 6: Check a Special Number
+
+**Problem:** Return `true` if a number:
+
+1. Is positive.
+2. Is divisible by 4 OR 6.
+3. Is NOT divisible by 12.
+
+**Java Solution:**
+
+```java
+public boolean isSpecial(int n) {
+    return n > 0 &&
+           (n % 4 == 0 || n % 6 == 0) &&
+           n % 12 != 0;
+}
+```
+
+**Example:**
+
+| Input | Output |
+|---|---|
+| 8 | true |
+| 18 | true |
+| 24 | false |
+| 12 | false |
+| -6 | false |
+| 7 | false |
+
+**Explanation:**
+
+- `n > 0` checks whether the number is positive.
+- `(n % 4 == 0 || n % 6 == 0)` checks divisibility by 4 or 6.
+- `n % 12 != 0` excludes numbers divisible by 12.
+
+**Important:** Parentheses are necessary to group the OR condition correctly.
+
+---
+
+# 7. Common Mistakes
+
+### Mistake 1: Using AND instead of OR
+
+Incorrect:
+```java
+return n % 7 == 0 && n % 11 == 0;
+```
+
+If the requirement says divisible by 7 OR 11, use:
+
+Correct:
+```java
+return n % 7 == 0 || n % 11 == 0;
+```
+
+### Mistake 2: Forgetting parentheses
+
+Incorrect:
+```java
+return n > 0 && n % 4 == 0 || n % 6 == 0;
+```
+
+Correct:
+```java
+return n > 0 && (n % 4 == 0 || n % 6 == 0);
+```
+
+Without parentheses, Java evaluates `&&` before `||`. This can allow a negative number divisible by 6 to pass.
+
+### Mistake 3: Confusing `!` with `!=`
+
+| Operator | Meaning |
+|---|---|
+| `!condition` | Reverses a boolean condition |
+| `a != b` | Checks whether two values are not equal |
+
+Example:
+
+```java
+!(age >= 18)
+```
+
+```java
+age != 18
+```
+
+These expressions do not mean the same thing.
+
+---
+
+# 8. Interview Points
+
+1. Logical operators return boolean values.
+2. `&&` means logical AND.
+3. `||` means logical OR.
+4. `!` means logical NOT.
+5. `&&` has higher precedence than `||`.
+6. Parentheses help group conditions clearly.
+7. Java's `&&` and `||` use short-circuit evaluation: the second condition may not be evaluated if the first condition already determines the result.
+
+---
+
+# 9. Quick Revision
+
+| Operator | Meaning | Result |
+|---|---|---|
+| `&&` | AND | True only if both are true |
+| `||` | OR | True if at least one is true |
+| `!` | NOT | Reverses true/false |
+
+### Remember
+
+- Both conditions → `&&`
+- Either condition → `||`
+- Reverse a condition → `!`
+
+**Logical operators help us write conditions for real-world problems and placement coding questions.**
