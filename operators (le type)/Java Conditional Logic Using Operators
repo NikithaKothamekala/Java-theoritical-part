@@ -1,0 +1,420 @@
+# Java Conditional Logic Using Operators
+
+## 1. Introduction
+
+Conditional logic means making decisions based on whether a condition is `true` or `false`.
+
+For example:
+
+- If age is 18 or above → Eligible to vote.
+- If marks are 40 or above → Pass.
+- If a number is divisible by 2 → Even number.
+
+Java uses operators to create these conditions.
+
+---
+
+## 2. Using Relational Operators in Conditions
+
+Relational operators compare two values and return `true` or `false`.
+
+| Operator | Meaning |
+|---|---|
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+| `==` | Equal to |
+| `!=` | Not equal to |
+
+### Example: Voting Eligibility
+
+```java
+int age = 20;
+
+if (age >= 18) {
+    System.out.println("Eligible to vote");
+} else {
+    System.out.println("Not eligible to vote");
+}
+```
+
+**Output:**
+```text
+Eligible to vote
+```
+
+Explanation:
+
+`age >= 18` is true, so the `if` block executes.
+
+---
+
+## 3. Using Logical AND (`&&`) in Conditions
+
+Use AND when all conditions must be true.
+
+### Example: Exam Eligibility
+
+A student can attend an exam if:
+
+- Attendance is at least 75%.
+- Fees are paid.
+
+```java
+int attendance = 80;
+boolean feesPaid = true;
+
+if (attendance >= 75 && feesPaid) {
+    System.out.println("Allowed for exam");
+} else {
+    System.out.println("Not allowed for exam");
+}
+```
+
+**Output:**
+```text
+Allowed for exam
+```
+
+Both conditions are true.
+
+---
+
+## 4. Using Logical OR (`||`) in Conditions
+
+Use OR when at least one condition must be true.
+
+### Example: Discount Eligibility
+
+A customer receives a discount if:
+
+- They are a premium member, OR
+- Their purchase amount is at least 5000.
+
+```java
+boolean premiumMember = false;
+int amount = 6000;
+
+if (premiumMember || amount >= 5000) {
+    System.out.println("Discount available");
+} else {
+    System.out.println("No discount");
+}
+```
+
+**Output:**
+```text
+Discount available
+```
+
+The second condition is true, so the customer gets the discount.
+
+---
+
+## 5. Using Logical NOT (`!`) in Conditions
+
+NOT reverses a boolean value.
+
+### Example: Checking Whether a Student Is Not Eligible
+
+```java
+boolean eligible = false;
+
+if (!eligible) {
+    System.out.println("Not eligible");
+} else {
+    System.out.println("Eligible");
+}
+```
+
+**Output:**
+```text
+Not eligible
+```
+
+Explanation:
+
+`!false` becomes `true`.
+
+---
+
+# 6. Coding Problems
+
+## Problem 1: Find the Greater Number
+
+**Problem:** Write a method that returns the greater of two numbers. Assume both numbers are different.
+
+**Java Solution:**
+
+```java
+public int findGreater(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+```
+
+**Examples:**
+
+| a | b | Output |
+|---|---|---|
+| 10 | 20 | 20 |
+| 50 | 30 | 50 |
+| 5 | 8 | 8 |
+
+**Explanation:**
+
+If `a > b`, return `a`. Otherwise, return `b`.
+
+---
+
+## Problem 2: Check Voting Eligibility
+
+**Problem:** Return `true` if a person is at least 18 years old.
+
+**Java Solution:**
+
+```java
+public boolean canVote(int age) {
+    return age >= 18;
+}
+```
+
+**Examples:**
+
+| Age | Output |
+|---|---|
+| 18 | true |
+| 21 | true |
+| 16 | false |
+
+**Explanation:**
+
+A person can vote when their age is greater than or equal to 18.
+
+---
+
+## Problem 3: Find the Largest of Three Numbers
+
+**Problem:** Return the largest among three numbers. The numbers may be equal.
+
+**Java Solution:**
+
+```java
+public int findLargest(int a, int b, int c) {
+    if (a >= b && a >= c) {
+        return a;
+    } else if (b >= a && b >= c) {
+        return b;
+    } else {
+        return c;
+    }
+}
+```
+
+**Examples:**
+
+| a | b | c | Output |
+|---|---|---|---|
+| 10 | 20 | 30 | 30 |
+| 50 | 20 | 10 | 50 |
+| 10 | 10 | 5 | 10 |
+| 7 | 7 | 7 | 7 |
+
+**Explanation:**
+
+- First condition checks whether `a` is the largest.
+- Second condition checks whether `b` is the largest.
+- Otherwise, `c` is the largest.
+
+**Important:** We use `>=` instead of `>` so equal values are handled correctly.
+
+---
+
+## Problem 4: Check Whether a Year Is a Leap Year
+
+**Problem:** Return `true` if the given year is a leap year.
+
+**Java Solution:**
+
+```java
+public boolean isLeapYear(int year) {
+    return year % 400 == 0 ||
+           (year % 4 == 0 && year % 100 != 0);
+}
+```
+
+**Examples:**
+
+| Year | Output |
+|---|---|
+| 2024 | true |
+| 2023 | false |
+| 2000 | true |
+| 1900 | false |
+
+**Explanation:**
+
+A year is a leap year when:
+
+1. It is divisible by 400, OR
+2. It is divisible by 4 AND not divisible by 100.
+
+**Memory Trick:**
+
+- Divisible by 400 → Leap year.
+- Otherwise, divisible by 4 but not 100 → Leap year.
+- Otherwise → Not a leap year.
+
+---
+
+## Problem 5: Check Whether a Number Is Divisible by 7 or 11
+
+**Problem:** Return `true` if a number is divisible by 7 or 11.
+
+**Java Solution:**
+
+```java
+public boolean isDivisible(int n) {
+    return n % 7 == 0 || n % 11 == 0;
+}
+```
+
+**Examples:**
+
+| Input | Output |
+|---|---|
+| 14 | true |
+| 22 | true |
+| 77 | true |
+| 15 | false |
+
+**Explanation:**
+
+Only one condition needs to be true, so we use `||`.
+
+---
+
+## Problem 6: Check a Number's Sign
+
+**Problem:** Return:
+
+- `1` if the number is positive.
+- `-1` if the number is negative.
+- `0` if the number is zero.
+
+**Java Solution:**
+
+```java
+public int checkNumber(int n) {
+    if (n > 0) {
+        return 1;
+    } else if (n < 0) {
+        return -1;
+    } else {
+        return 0;
+    }
+}
+```
+
+**Examples:**
+
+| Input | Output |
+|---|---|
+| 10 | 1 |
+| -5 | -1 |
+| 0 | 0 |
+
+**Explanation:**
+
+Check positive first, negative second, and otherwise return zero.
+
+---
+
+# 7. Common Mistakes
+
+### Mistake 1: Using `=` instead of `==`
+
+Incorrect comparison:
+
+```java
+if (a = 10) {
+    // ...
+}
+```
+
+Correct:
+
+```java
+if (a == 10) {
+    // ...
+}
+```
+
+`=` assigns a value. `==` compares values.
+
+### Mistake 2: Forgetting equal values
+
+If a question asks for the largest number, remember that two or more values can be equal.
+
+Use `>=` when appropriate.
+
+### Mistake 3: Missing a return statement
+
+Incorrect:
+
+```java
+public int checkNumber(int n) {
+    if (n > 0) {
+        return 1;
+    } else {
+        0;
+    }
+}
+```
+
+Correct:
+
+```java
+public int checkNumber(int n) {
+    if (n > 0) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+```
+
+Every possible execution path must return a value when the method has a non-void return type.
+
+---
+
+# 8. Interview Points
+
+1. Conditions evaluate to `true` or `false`.
+2. Relational operators compare values.
+3. Logical operators combine conditions.
+4. `if-else` executes different blocks based on a condition.
+5. Use `&&` when all conditions must be true.
+6. Use `||` when at least one condition must be true.
+7. Use `!` to reverse a boolean condition.
+8. Always test boundary values such as 0, 18, 60, and equal numbers when relevant.
+
+---
+
+# 9. Quick Revision
+
+| Requirement | Operator |
+|---|---|
+| Greater than | `>` |
+| Less than | `<` |
+| Equal to | `==` |
+| Not equal to | `!=` |
+| Both conditions true | `&&` |
+| At least one condition true | `||` |
+| Reverse a condition | `!` |
+
+**Golden Rule:** Read the problem carefully, identify its conditions, choose the correct operators, and test different inputs.
