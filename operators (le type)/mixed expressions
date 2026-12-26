@@ -1,0 +1,332 @@
+# Java Mixed Expressions
+
+## 1. Introduction
+
+A mixed expression is an expression that uses multiple types of operators together.
+
+For example:
+
+```java
+int a = 10;
+int b = 5;
+
+boolean result = a + b * 2 >= 20;
+```
+
+Here, we use:
+
+- Arithmetic: `+`, `*`
+- Relational: `>=`
+- Assignment: `=`
+
+**Output:**
+```text
+true
+```
+
+---
+
+## 2. How to Solve Mixed Expressions
+
+Whenever you see a mixed expression:
+
+1. Solve parentheses first.
+2. Solve multiplication, division and modulus.
+3. Solve addition and subtraction.
+4. Solve relational comparisons.
+5. Solve logical AND (`&&`).
+6. Solve logical OR (`||`).
+7. Find the final result.
+
+**Important:** Follow Java operator precedence, not simply the order in which the operators appear.
+
+---
+
+## 3. Example 1: Arithmetic + Relational
+
+```java
+int a = 10;
+int b = 5;
+
+boolean result = a + b * 2 >= 20;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+1. `5 * 2 = 10`
+2. `10 + 10 = 20`
+3. `20 >= 20` → true
+
+---
+
+## 4. Example 2: Arithmetic + Logical AND
+
+```java
+int a = 6;
+int b = 5;
+
+boolean result = (a + b * 2 >= 15) && (a % 2 == 0);
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+First condition:
+
+- `5 * 2 = 10`
+- `6 + 10 = 16`
+- `16 >= 15` → true
+
+Second condition:
+
+- `6 % 2 = 0`
+- `0 == 0` → true
+
+Final result:
+
+`true && true` → true.
+
+---
+
+## 5. Example 3: Logical AND + Relational + Modulus
+
+```java
+int n = 12;
+
+boolean result = n % 2 == 0 && n >= 10;
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+Explanation:
+
+- `12 % 2 == 0` → true
+- `12 >= 10` → true
+- `true && true` → true
+
+---
+
+## 6. Example 4: Assignment + Arithmetic
+
+```java
+int a = 10;
+
+a += 5 * 2;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+20
+```
+
+Explanation:
+
+1. `5 * 2 = 10`
+2. `a += 10` means `a = a + 10`.
+3. `a = 10 + 10 = 20`.
+
+---
+
+# 7. Coding Problems
+
+## Problem 1: Check Whether a Number Is Even and Greater Than or Equal to 10
+
+**Problem:** Write a method that returns `true` if the number is even and at least 10. Otherwise, return `false`.
+
+**Java Solution:**
+
+```java
+public boolean isValid(int n) {
+    return n % 2 == 0 && n >= 10;
+}
+```
+
+**Examples:**
+
+| Input | Output |
+|---|---|
+| 12 | true |
+| 10 | true |
+| 8 | false |
+| 11 | false |
+
+**Explanation:**
+
+Both conditions must be true:
+
+- `n % 2 == 0` checks whether the number is even.
+- `n >= 10` checks whether the number is at least 10.
+
+---
+
+## Problem 2: Evaluate a Mixed Expression
+
+**Problem:** Find the result when `a = 6` and `b = 5`.
+
+```java
+int a = 6;
+int b = 5;
+
+boolean result = (a + b * 2 >= 15) && (a % 2 == 0);
+
+System.out.println(result);
+```
+
+**Output:**
+```text
+true
+```
+
+**Explanation:**
+
+- First condition → true.
+- Second condition → true.
+- Final result → `true && true` = true.
+
+---
+
+## Problem 3: Evaluate a Number Using Multiple Operators
+
+**Problem:** Find the final value of `a`.
+
+```java
+int a = 17;
+
+a /= 5;
+a %= 2;
+
+System.out.println(a);
+```
+
+**Output:**
+```text
+1
+```
+
+**Explanation:**
+
+1. `17 / 5 = 3` (integer division).
+2. `3 % 2 = 1`.
+
+---
+
+## Problem 4: Check a Special Number
+
+**Problem:** Return `true` if a number is positive, divisible by 4 or 6, but not divisible by 12.
+
+**Java Solution:**
+
+```java
+public boolean isSpecial(int n) {
+    return n > 0 &&
+           (n % 4 == 0 || n % 6 == 0) &&
+           n % 12 != 0;
+}
+```
+
+**Examples:**
+
+| Input | Output |
+|---|---|
+| 8 | true |
+| 18 | true |
+| 24 | false |
+| -6 | false |
+| 7 | false |
+
+**Explanation:**
+
+- Number must be positive.
+- It must be divisible by 4 or 6.
+- It must not be divisible by 12.
+
+Parentheses make sure the OR condition is grouped correctly.
+
+---
+
+# 8. Common Mistakes
+
+### Mistake 1: Solving from left to right without checking precedence
+
+Incorrect approach:
+
+```java
+10 + 5 * 2
+```
+
+Do not calculate `10 + 5` first.
+
+Correct:
+
+1. `5 * 2 = 10`
+2. `10 + 10 = 20`
+
+### Mistake 2: Forgetting integer division
+
+```java
+int a = 17;
+a /= 5;
+```
+
+Result: `3`, not `3.4`.
+
+### Mistake 3: Forgetting parentheses in logical expressions
+
+Incorrect:
+
+```java
+return n > 0 && n % 4 == 0 || n % 6 == 0;
+```
+
+Correct:
+
+```java
+return n > 0 && (n % 4 == 0 || n % 6 == 0);
+```
+
+The parentheses ensure that the positive-number condition applies to both divisibility options.
+
+---
+
+# 9. Interview Tips
+
+1. Read the complete expression before solving.
+2. Identify the operators used.
+3. Follow operator precedence.
+4. Write intermediate results separately.
+5. Check whether integer division is involved.
+6. Use parentheses to make complex conditions clear.
+7. Dry-run expressions using a table when necessary.
+
+---
+
+# 10. Quick Revision
+
+| Operator type | Examples |
+|---|---|
+| Arithmetic | `+`, `-`, `*`, `/`, `%` |
+| Relational | `>`, `<`, `>=`, `<=`, `==`, `!=` |
+| Logical | `&&`, `||`, `!` |
+| Assignment | `=`, `+=`, `-=`, `*=`, `/=`, `%=` |
+
+**Golden Rule:** First understand the expression, then apply precedence, and finally evaluate the result.
